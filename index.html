@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Atlas Web Co - custom PC builds and website design services."
+    />
+    <title>Atlas Web Co</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #070b12;
+        --bg-2: #0b1321;
+        --surface: #111d31;
+        --surface-2: #1a2a45;
+        --line: rgba(195, 220, 248, 0.2);
+        --text: #edf3fb;
+        --text-dim: #a4b7cf;
+        --brand: #51e4cb;
+        --brand-2: #7ec6ff;
+        --accent: #f3cb6a;
+        --radius: 18px;
+        --shadow: 0 20px 70px rgba(0, 0, 0, 0.42);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Space Grotesk", system-ui, -apple-system, Segoe UI, sans-serif;
+        color: var(--text);
+        background: radial-gradient(circle at 18% 0%, #1b2b47 0%, transparent 42%),
+          radial-gradient(circle at 90% 12%, #0c3f52 0%, transparent 36%),
+          linear-gradient(150deg, var(--bg) 0%, var(--bg-2) 50%, #05080f 100%);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background-image: linear-gradient(rgba(141, 181, 220, 0.08) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(141, 181, 220, 0.08) 1px, transparent 1px);
+        background-size: 64px 64px;
+        mask-image: radial-gradient(circle at 50% 25%, black 25%, transparent 90%);
+        opacity: 0.28;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        background: #fff;
+        color: #000;
+        padding: 0.75rem 1rem;
+        z-index: 999;
+      }
+
+      .skip-link:focus {
+        left: 0.5rem;
+        top: 0.5rem;
+      }
+
+      .orb-field {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(1px);
+        opacity: 0.26;
+        animation: drift 16s ease-in-out infinite alternate;
+      }
+
+      .orb.one {
+        width: 230px;
+        height: 230px;
+        left: -80px;
+        top: 16%;
+        background: radial-gradient(circle at 35% 35%, var(--brand) 0%, transparent 72%);
+      }
+
+      .orb.two {
+        width: 280px;
+        height: 280px;
+        right: -120px;
+        top: 52%;
+        background: radial-gradient(circle at 35% 35%, var(--brand-2) 0%, transparent 74%);
+        animation-duration: 22s;
+      }
+
+      .orb.three {
+        width: 160px;
+        height: 160px;
+        left: 62%;
+        top: 78%;
+        background: radial-gradient(circle at 35% 35%, var(--accent) 0%, transparent 72%);
+        animation-duration: 18s;
+      }
+
+      @keyframes drift {
+        0% {
+          transform: translateY(0) translateX(0) scale(1);
+        }
+        50% {
+          transform: translateY(-20px) translateX(12px) scale(1.05);
+        }
+        100% {
+          transform: translateY(20px) translateX(-8px) scale(0.95);
+        }
+      }
+
+      .container {
+        width: min(1160px, calc(100% - 2rem));
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(12px);
+        background: rgba(7, 11, 18, 0.72);
+        border-bottom: 1px solid rgba(191, 216, 240, 0.14);
+      }
+
+      .nav {
+        min-height: 78px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .brand {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 1.3rem;
+        letter-spacing: 0.02em;
+      }
+
+      .brand small {
+        display: block;
+        color: var(--text-dim);
+        font-size: 0.68rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 0.55rem;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 0.3rem;
+        border: 1px solid rgba(173, 204, 235, 0.18);
+        border-radius: 999px;
+        background: rgba(10, 17, 28, 0.62);
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        font-weight: 500;
+        color: var(--text-dim);
+        padding: 0.38rem 0.72rem;
+        border-radius: 999px;
+      }
+
+      .nav-links a:hover,
+      .nav-links a:focus-visible {
+        color: var(--text);
+        background: rgba(126, 198, 255, 0.17);
+      }
+
+      main {
+        padding: 2.7rem 0 5rem;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 2.2rem;
+        align-items: center;
+        margin-top: 0.5rem;
+      }
+
+      .hero-copy {
+        background: linear-gradient(
+          160deg,
+          rgba(21, 33, 54, 0.8),
+          rgba(11, 19, 31, 0.74)
+        );
+        border: 1px solid rgba(181, 212, 243, 0.18);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: clamp(1.5rem, 3vw, 2.4rem);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-copy::before {
+        content: "";
+        position: absolute;
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        right: -40px;
+        top: -40px;
+        background: radial-gradient(circle, rgba(126, 198, 255, 0.35), transparent 70%);
+      }
+
+      .label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(81, 228, 203, 0.12);
+        color: #9af4e5;
+        border: 1px solid rgba(126, 198, 255, 0.35);
+        border-radius: 999px;
+        padding: 0.3rem 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-size: 0.68rem;
+        font-weight: 700;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Syne", sans-serif;
+        line-height: 1.14;
+        margin: 0;
+      }
+
+      h1 {
+        margin-top: 0.95rem;
+        font-size: clamp(2.15rem, 7vw, 4.2rem);
+        letter-spacing: -0.02em;
+      }
+
+      h2 {
+        font-size: clamp(1.45rem, 3vw, 2.1rem);
+        letter-spacing: -0.01em;
+      }
+
+      .float-text {
+        display: inline-block;
+        background: linear-gradient(90deg, #f8feff, #8fdfff 45%, #68f6dc);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: wave 2.2s ease-in-out infinite;
+      }
+
+      @keyframes wave {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+
+      .hero p {
+        color: var(--text-dim);
+        max-width: 62ch;
+        font-size: 1.03rem;
+      }
+
+      .cta-row {
+        display: flex;
+        gap: 0.85rem;
+        margin-top: 1.35rem;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        appearance: none;
+        border: 1px solid transparent;
+        text-decoration: none;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        padding: 0.78rem 1.08rem;
+        border-radius: 11px;
+        transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+      }
+
+      .btn.primary {
+        background: linear-gradient(120deg, var(--brand), #6ff0da);
+        color: #072022;
+        box-shadow: 0 12px 30px rgba(81, 228, 203, 0.28);
+      }
+
+      .btn.secondary {
+        background: rgba(255, 255, 255, 0.03);
+        border-color: rgba(175, 206, 236, 0.28);
+        color: var(--text);
+      }
+
+      .btn:hover,
+      .btn:focus-visible {
+        transform: translateY(-2px) scale(1.01);
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3);
+      }
+
+      .hero-stats {
+        margin-top: 1.4rem;
+        display: flex;
+        gap: 0.7rem;
+        flex-wrap: wrap;
+      }
+
+      .hero-stats span {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        color: #cae4ff;
+        font-weight: 500;
+        border: 1px solid rgba(175, 206, 236, 0.2);
+        background: rgba(12, 21, 35, 0.68);
+        border-radius: 999px;
+        padding: 0.3rem 0.72rem;
+      }
+
+      .hero-stats b {
+        color: #fff;
+      }
+
+      .pc-stage {
+        display: grid;
+        place-items: center;
+        min-height: 420px;
+        perspective: 1100px;
+        background: radial-gradient(circle at 50% 25%, #203454 0%, #101a2b 68%);
+        border-radius: var(--radius);
+        border: 1px solid rgba(184, 213, 241, 0.2);
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .pc-stage .shine {
+        position: absolute;
+        inset: 14% 10% auto;
+        height: 45%;
+        background: linear-gradient(120deg, rgba(255, 255, 255, 0.18), transparent 40%);
+        mix-blend-mode: screen;
+        pointer-events: none;
+      }
+
+      .pc-stage::before {
+        content: "";
+        position: absolute;
+        width: 240px;
+        height: 240px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(103, 183, 255, 0.26), transparent 70%);
+        bottom: -100px;
+        left: -80px;
+      }
+
+      .pc-stage::after {
+        content: "";
+        position: absolute;
+        inset: auto 16% 10% 16%;
+        height: 16px;
+        background: radial-gradient(circle, rgba(24, 40, 64, 0.9), rgba(11, 19, 30, 0.2));
+        filter: blur(7px);
+        border-radius: 50%;
+      }
+
+      .pc {
+        position: relative;
+        width: 190px;
+        height: 255px;
+        transform: rotateX(-8deg) rotateY(-8deg);
+        transform-style: preserve-3d;
+        animation: spin 12s linear infinite;
+      }
+
+      @keyframes spin {
+        from {
+          transform: rotateX(-8deg) rotateY(0deg);
+        }
+        to {
+          transform: rotateX(-8deg) rotateY(360deg);
+        }
+      }
+
+      .face {
+        position: absolute;
+        border: 1px solid rgba(232, 240, 252, 0.72);
+        background: linear-gradient(180deg, #f8fbff, #dce5f2);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+      }
+
+      .front {
+        inset: 0;
+        transform: translateZ(85px);
+        background: linear-gradient(180deg, #fbfdff, #e3ebf7);
+      }
+
+      .back {
+        inset: 0;
+        transform: rotateY(180deg) translateZ(85px);
+        background: linear-gradient(180deg, #f7fbff, #dce6f3);
+      }
+
+      .left,
+      .right {
+        width: 170px;
+        height: 255px;
+        left: 10px;
+      }
+
+      .left {
+        transform: rotateY(-90deg) translateZ(95px);
+        background: linear-gradient(180deg, #edf3fa, #d6e0ee);
+      }
+
+      .right {
+        transform: rotateY(90deg) translateZ(95px);
+        background: linear-gradient(160deg, rgba(237, 247, 255, 0.62), rgba(212, 225, 241, 0.35));
+        backdrop-filter: blur(1px);
+      }
+
+      .top,
+      .bottom {
+        width: 190px;
+        height: 170px;
+        left: 0;
+        top: 42px;
+      }
+
+      .top {
+        transform: rotateX(90deg) translateZ(128px);
+      }
+
+      .bottom {
+        transform: rotateX(-90deg) translateZ(128px);
+        background: linear-gradient(180deg, #d8e2ef, #c8d4e4);
+      }
+
+      .front::before,
+      .front::after {
+        content: "";
+        position: absolute;
+        border-radius: 8px;
+      }
+
+      .front::before {
+        left: 118px;
+        right: 12px;
+        top: 14px;
+        bottom: 14px;
+        background: linear-gradient(180deg, rgba(217, 229, 244, 0.96), rgba(201, 216, 235, 0.9));
+        border: 1px solid rgba(176, 195, 220, 0.72);
+      }
+
+      .front::after {
+        left: 12px;
+        width: 96px;
+        top: 14px;
+        bottom: 14px;
+        background: linear-gradient(160deg, rgba(242, 250, 255, 0.55), rgba(186, 206, 232, 0.24));
+        border: 1px solid rgba(179, 205, 233, 0.52);
+      }
+
+      .back::before {
+        content: "";
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        top: 16px;
+        bottom: 16px;
+        border-radius: 8px;
+        background: repeating-linear-gradient(
+          90deg,
+          rgba(152, 182, 214, 0.24) 0 4px,
+          rgba(236, 243, 251, 0.15) 4px 10px
+        );
+      }
+
+      .right::before,
+      .right::after {
+        content: "";
+        position: absolute;
+        border-radius: 8px;
+      }
+
+      .right::before {
+        left: 16px;
+        right: 16px;
+        top: 16px;
+        bottom: 16px;
+        background: linear-gradient(160deg, rgba(239, 249, 255, 0.3), rgba(183, 205, 230, 0.2));
+        border: 1px solid rgba(240, 248, 255, 0.7);
+      }
+
+      .right::after {
+        left: 20px;
+        right: 20px;
+        height: 40px;
+        top: 112px;
+        background: linear-gradient(180deg, rgba(162, 181, 205, 0.9), rgba(131, 150, 178, 0.92));
+      }
+
+      .fan {
+        --fan-z: 86px;
+        position: absolute;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 2px solid rgba(229, 238, 251, 0.95);
+        background: conic-gradient(
+          from 0deg,
+          rgba(255, 141, 201, 0.82),
+          rgba(134, 243, 255, 0.84),
+          rgba(255, 243, 138, 0.82),
+          rgba(255, 141, 201, 0.82)
+        );
+        box-shadow: 0 0 12px rgba(128, 222, 255, 0.62);
+        transform: translateZ(var(--fan-z));
+        animation: fan-spin 1.8s linear infinite;
+      }
+
+      .fan::before {
+        content: "";
+        position: absolute;
+        inset: 8px;
+        border-radius: 50%;
+        border: 1px solid rgba(248, 252, 255, 0.92);
+        background: rgba(235, 243, 252, 0.34);
+      }
+
+      .fan::after {
+        content: "";
+        position: absolute;
+        inset: 14px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.75);
+      }
+
+      .fan.one {
+        top: 34px;
+        left: 133px;
+      }
+
+      .fan.two {
+        top: 82px;
+        left: 133px;
+      }
+
+      .fan.three {
+        top: 130px;
+        left: 133px;
+      }
+
+      .fan.rear {
+        --fan-z: 74px;
+        top: 28px;
+        left: 24px;
+        width: 32px;
+        height: 32px;
+      }
+
+      .edge-strip {
+        position: absolute;
+        border-radius: 999px;
+        background: linear-gradient(180deg, #bff1ff, #fff2a1, #ffbce4, #bff1ff);
+        box-shadow: 0 0 12px rgba(130, 224, 255, 0.78);
+        animation: rgb-slide 3.2s linear infinite;
+      }
+
+      .edge-strip.vertical {
+        width: 4px;
+        height: 224px;
+        left: 112px;
+        top: 14px;
+        transform: translateZ(86px);
+      }
+
+      .edge-strip.top {
+        height: 4px;
+        width: 96px;
+        left: 16px;
+        top: 14px;
+        transform: translateZ(86px);
+      }
+
+      .gpu {
+        position: absolute;
+        left: 32px;
+        top: 114px;
+        width: 86px;
+        height: 16px;
+        border-radius: 5px;
+        background: linear-gradient(180deg, rgba(163, 183, 207, 0.95), rgba(129, 150, 175, 0.95));
+        transform: translateZ(77px);
+      }
+
+      .cooler {
+        position: absolute;
+        left: 74px;
+        top: 68px;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: conic-gradient(from 0deg, #ffd8ef, #94ecff, #fff4aa, #ffd8ef);
+        border: 2px solid rgba(232, 241, 251, 0.96);
+        transform: translateZ(77px);
+      }
+
+      .tube {
+        position: absolute;
+        left: 88px;
+        top: 82px;
+        width: 50px;
+        height: 32px;
+        border: 6px solid rgba(234, 241, 251, 0.95);
+        border-left: none;
+        border-radius: 0 22px 22px 0;
+        transform: translateZ(76px);
+      }
+
+      @keyframes rgb-slide {
+        from {
+          filter: hue-rotate(0deg);
+        }
+        to {
+          filter: hue-rotate(360deg);
+        }
+      }
+
+      @keyframes fan-spin {
+        from {
+          transform: translateZ(var(--fan-z)) rotate(0deg);
+        }
+        to {
+          transform: translateZ(var(--fan-z)) rotate(360deg);
+        }
+      }
+
+      .power-ring {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        border: 2px solid rgba(167, 229, 255, 0.92);
+        bottom: 12px;
+        left: 28px;
+        transform: translateZ(86px);
+        box-shadow: 0 0 14px rgba(121, 211, 255, 0.8);
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 0.7;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      section {
+        margin-top: 3.6rem;
+      }
+
+      section > h2 {
+        margin-bottom: 1rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .card {
+        background: linear-gradient(165deg, rgba(24, 38, 60, 0.93), rgba(11, 18, 30, 0.92));
+        border: 1px solid rgba(182, 212, 242, 0.16);
+        border-radius: 16px;
+        padding: 1.2rem;
+        box-shadow: var(--shadow);
+        transition: transform 0.25s ease, border-color 0.25s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(126, 198, 255, 0.35);
+      }
+
+      .card h3 {
+        font-size: 1.16rem;
+      }
+
+      .card p {
+        color: var(--text-dim);
+        margin-bottom: 0;
+      }
+
+      .process {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .build-section {
+        background: linear-gradient(165deg, rgba(20, 33, 52, 0.9), rgba(10, 16, 26, 0.94));
+        border: 1px solid rgba(184, 213, 241, 0.18);
+        border-radius: 16px;
+        padding: 1.2rem;
+        box-shadow: var(--shadow);
+      }
+
+      .build-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-bottom: 0.8rem;
+      }
+
+      .build-head p {
+        margin: 0.35rem 0 0;
+        color: var(--text-dim);
+        max-width: 60ch;
+      }
+
+      .build-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.45rem;
+        padding: 0.5rem 0.9rem;
+        border-radius: 11px;
+        border: 1px solid rgba(175, 206, 236, 0.28);
+        background: rgba(255, 255, 255, 0.04);
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .build-link:hover,
+      .build-link:focus-visible {
+        border-color: rgba(126, 198, 255, 0.5);
+        background: rgba(126, 198, 255, 0.12);
+      }
+
+      .build-table-wrap {
+        overflow-x: auto;
+        border-radius: 12px;
+        border: 1px solid rgba(184, 213, 241, 0.16);
+      }
+
+      .build-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 760px;
+        background: rgba(8, 14, 23, 0.48);
+      }
+
+      .build-table th,
+      .build-table td {
+        text-align: left;
+        vertical-align: top;
+        padding: 0.8rem 0.85rem;
+        border-bottom: 1px solid rgba(184, 213, 241, 0.12);
+      }
+
+      .build-table th {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #b7cde5;
+        background: rgba(18, 30, 48, 0.7);
+      }
+
+      .build-table td {
+        color: #dce8f7;
+      }
+
+      .build-table a {
+        color: #a4e4ff;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+
+      .build-table tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .build-total {
+        margin-top: 0.9rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+      }
+
+      .build-total strong {
+        font-size: 1.14rem;
+      }
+
+      .build-note {
+        color: var(--text-dim);
+        font-size: 0.92rem;
+      }
+
+      .step {
+        border-radius: 16px;
+        border: 1px solid rgba(184, 213, 241, 0.16);
+        background: linear-gradient(165deg, rgba(18, 29, 47, 0.86), rgba(10, 16, 26, 0.92));
+        padding: 1.05rem;
+        transition: transform 0.25s ease, border-color 0.25s ease;
+      }
+
+      .step:hover {
+        transform: translateY(-4px);
+        border-color: rgba(126, 198, 255, 0.35);
+      }
+
+      .step b {
+        display: inline-flex;
+        min-width: 2.1rem;
+        min-height: 2.1rem;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: rgba(81, 228, 203, 0.18);
+        color: #9ff1e6;
+        margin-bottom: 0.65rem;
+      }
+
+      .step p {
+        margin-bottom: 0;
+        color: var(--text-dim);
+      }
+
+      .contact {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 1.2rem;
+        padding: 1.6rem;
+        border-radius: var(--radius);
+        border: 1px solid rgba(184, 213, 241, 0.2);
+        background: linear-gradient(130deg, rgba(26, 42, 66, 0.94), rgba(11, 18, 29, 0.96));
+        box-shadow: var(--shadow);
+      }
+
+      .contact p {
+        margin: 0.2rem 0;
+        color: var(--text-dim);
+      }
+
+      .contact a {
+        color: #a4e4ff;
+        text-underline-offset: 3px;
+      }
+
+      .animated {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+      }
+
+      .animated.in-view {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      footer {
+        padding: 2.5rem 0 2.8rem;
+        color: var(--text-dim);
+        font-size: 0.9rem;
+        border-top: 1px solid rgba(182, 212, 242, 0.12);
+        margin-top: 2.4rem;
+      }
+
+      @media (max-width: 980px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        .pc-stage {
+          min-height: 340px;
+        }
+
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .process {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .build-table {
+          min-width: 680px;
+        }
+
+        .hero-copy {
+          order: 2;
+        }
+
+        .pc-stage {
+          order: 1;
+        }
+      }
+
+      @media (max-width: 640px) {
+        header {
+          position: static;
+        }
+
+        .container {
+          width: min(1120px, calc(100% - 1.2rem));
+        }
+
+        main {
+          padding-top: 1rem;
+        }
+
+        .nav {
+          align-items: flex-start;
+          flex-direction: column;
+          padding: 0.6rem 0;
+        }
+
+        .nav-links {
+          width: 100%;
+          gap: 0.35rem;
+          border-radius: 14px;
+        }
+
+        .nav-links a {
+          padding: 0.4rem 0.58rem;
+        }
+
+        h1 {
+          font-size: clamp(1.8rem, 9.2vw, 2.5rem);
+        }
+
+        .hero-copy {
+          padding: 1rem;
+        }
+
+        section {
+          margin-top: 2.6rem;
+        }
+
+        .grid,
+        .process,
+        .contact {
+          grid-template-columns: 1fr;
+        }
+
+        .contact {
+          padding: 1.2rem;
+        }
+
+        .build-section {
+          padding: 0.95rem;
+        }
+
+        .build-table {
+          min-width: 640px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <div class="orb-field" aria-hidden="true">
+      <span class="orb one"></span>
+      <span class="orb two"></span>
+      <span class="orb three"></span>
+    </div>
+
+    <header>
+      <div class="container nav">
+        <div class="brand" aria-label="Atlas Web Co">
+          Atlas Web Co
+          <small>PC Builds + Website Design</small>
+        </div>
+        <nav class="nav-links" aria-label="Main">
+          <a href="#services">Services</a>
+          <a href="#build">Build List</a>
+          <a href="#process">Process</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="content">
+      <div class="container">
+        <section class="hero">
+          <article class="hero-copy animated">
+            <span class="label">Custom Builds + Web Design</span>
+            <h1>
+              <span class="float-text">High-performance PCs and modern websites</span>
+              built to convert.
+            </h1>
+            <p>
+              Atlas Web Co delivers premium custom computer builds and conversion-ready
+              business websites with clean systems, clear messaging, and standout visual
+              quality.
+            </p>
+            <div class="cta-row">
+              <a class="btn primary" href="#contact">Start Your Project</a>
+              <a class="btn secondary" href="#services">See Services</a>
+            </div>
+            <div class="hero-stats" aria-label="Key highlights">
+              <span><b>48hr</b> strategy kickoff</span>
+              <span><b>Clean</b> production standards</span>
+              <span><b>Ongoing</b> support</span>
+            </div>
+          </article>
+
+          <aside class="pc-stage animated" aria-label="Rotating 3D PC visual">
+            <span class="shine" aria-hidden="true"></span>
+            <div class="pc" role="img" aria-label="Animated 3D custom PC tower">
+              <div class="face front"></div>
+              <div class="face back"></div>
+              <div class="face left"></div>
+              <div class="face right"></div>
+              <div class="face top"></div>
+              <div class="face bottom"></div>
+              <span class="fan one" aria-hidden="true"></span>
+              <span class="fan two" aria-hidden="true"></span>
+              <span class="fan three" aria-hidden="true"></span>
+              <span class="fan rear" aria-hidden="true"></span>
+              <span class="edge-strip vertical" aria-hidden="true"></span>
+              <span class="edge-strip top" aria-hidden="true"></span>
+              <span class="gpu" aria-hidden="true"></span>
+              <span class="cooler" aria-hidden="true"></span>
+              <span class="tube" aria-hidden="true"></span>
+              <span class="power-ring" aria-hidden="true"></span>
+            </div>
+          </aside>
+        </section>
+
+        <section id="services" class="animated" aria-labelledby="services-title">
+          <h2 id="services-title">What I Build</h2>
+          <div class="grid" role="list">
+            <article class="card" role="listitem">
+              <h3>Custom PC Builds</h3>
+              <p>
+                Performance-focused builds for gaming, streaming, editing, or office
+                workloads with parts that match your goals and budget.
+              </p>
+            </article>
+            <article class="card" role="listitem">
+              <h3>Business Websites</h3>
+              <p>
+                Responsive, conversion-friendly sites with clear branding, strong copy,
+                and polished visuals that build trust quickly.
+              </p>
+            </article>
+            <article class="card" role="listitem">
+              <h3>Upgrades & Refreshes</h3>
+              <p>
+                Existing PC and website improvements to boost speed, organization,
+                usability, and overall customer experience.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="build" class="animated" aria-labelledby="build-title">
+          <div class="build-section">
+            <div class="build-head">
+              <div>
+                <h2 id="build-title">New PC Setup Parts List</h2>
+                <p>Featured custom build using your provided component list.</p>
+              </div>
+              <a
+                class="build-link"
+                href="https://www.buildcores.com/builds/PEf2Jfsdw?share=true"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Open Full Build</a
+              >
+            </div>
+
+            <div class="build-table-wrap" role="region" aria-label="PC setup parts list" tabindex="0">
+              <table class="build-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Component</th>
+                    <th scope="col">Title</th>
+                    <th scope="col">Price</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Case</td>
+                    <td>
+                      <a href="https://www.buildcores.com/products/PCCase/rsz6noisi/HYTE-Y70-CS-HYTE-Y70-WW-Dual-Chamber-Mid-Tower-ATX-Case-with-PCIe-4.0-Express-Riser-Cable-Included%2C-Snow-White" target="_blank" rel="noopener noreferrer">HYTE Y70 CS-HYTE-Y70-WW Dual Chamber Mid-Tower ATX Case with PCIe 4.0 Express Riser Cable Included, Snow White</a>
+                    </td>
+                    <td>$199.99 (HYTE)</td>
+                  </tr>
+                  <tr>
+                    <td>CPU</td>
+                    <td>
+                      <a href="https://www.buildcores.com/products/CPU/7bc6f4l3a/AMD-Ryzen-9-9950X3D" target="_blank" rel="noopener noreferrer">AMD Ryzen 9 9950X3D</a>
+                    </td>
+                    <td>$583.55 (Amazon)</td>
+                  </tr>
+                  <tr>
+                    <td>Motherboard</td>
+                    <td>
+                      <a href="https://www.buildcores.com/products/Motherboard/si4j384s1/Gigabyte-B650-EAGLE-AX-AM5-DDR5-ATX-WIFI" target="_blank" rel="noopener noreferrer">Gigabyte B650 EAGLE AX AM5 DDR5 ATX WIFI</a>
+                    </td>
+                    <td>$139.99 (Amazon)</td>
+                  </tr>
+                  <tr>
+                    <td>GPU</td>
+                    <td>
+                      <a href="https://www.buildcores.com/products/GPU/914zcduxe/PNY-GeForce-RTX-5060-Ti-EPIC-X-RGB-OC-Black-16GB-GDDR7" target="_blank" rel="noopener noreferrer">PNY GeForce RTX 5060 Ti EPIC-X RGB OC Black 16GB GDDR7</a>
+                    </td>
+                    <td>$840.99 (Amazon)</td>
+                  </tr>
+                  <tr>
+                    <td>RAM</td>
+                    <td>
+                      <a href="https://www.buildcores.com/products/RAM/4u5twr7g5/Kingston-FURY-Beast-RGB-32GB-(2x16GB)-DDR5-6000-CL30-Black" target="_blank" rel="noopener noreferrer">Kingston FURY Beast RGB 32GB (2x16GB) DDR5 6000 CL30 Black</a>
+                    </td>
+                    <td>$695.00 (Walmart)</td>
+                  </tr>
+                  <tr>
+                    <td>CPU Cooler</td>
+                    <td>
+                      <a href="https://www.buildcores.com/products/CPUCooler/xnjwb89z2/TRYX-PANORAMA-SE-AIO-360mm-ARGB-Black" target="_blank" rel="noopener noreferrer">TRYX PANORAMA SE AIO 360mm ARGB Black</a>
+                    </td>
+                    <td>$234.99 (Amazon)</td>
+                  </tr>
+                  <tr>
+                    <td>Power Supply</td>
+                    <td>
+                      <a href="https://www.buildcores.com/products/PSU/vl6mhyqa1/Asus-ROG-THOR-1600T2-Gaming-Silver-Black-1600W-Fully-Modular-80%2B-Titanium-Certified" target="_blank" rel="noopener noreferrer">Asus ROG THOR 1600T2 Gaming Silver / Black 1600W Fully Modular 80+ Titanium Certified</a>
+                    </td>
+                    <td>$975.90 (Amazon)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="build-total">
+              <strong>Total Setup Price: $3,670.41</strong>
+              <span class="build-note">Component pricing may change by store and time.</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="process" class="animated" aria-labelledby="process-title">
+          <h2 id="process-title">How It Works</h2>
+          <div class="process" role="list">
+            <article class="step" role="listitem">
+              <b>1</b>
+              <h3>Discovery</h3>
+              <p>We define your goals, style, and performance needs.</p>
+            </article>
+            <article class="step" role="listitem">
+              <b>2</b>
+              <h3>Build</h3>
+              <p>I build your PC or website with clean, reliable execution.</p>
+            </article>
+            <article class="step" role="listitem">
+              <b>3</b>
+              <h3>Review</h3>
+              <p>You test everything, request edits, and approve final details.</p>
+            </article>
+            <article class="step" role="listitem">
+              <b>4</b>
+              <h3>Launch</h3>
+              <p>Go live with ongoing support options when you need them.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="contact" class="contact animated" aria-labelledby="contact-title">
+          <div>
+            <h2 id="contact-title">Let Atlas Web Co Build Yours</h2>
+            <p>Call: <a href="tel:8046891706">804-689-1706</a></p>
+            <p>
+              Email:
+              <a href="mailto:atlaswebco381@gmail.com">atlaswebco381@gmail.com</a>
+            </p>
+          </div>
+          <a class="btn primary" href="mailto:atlaswebco381@gmail.com">Book a Consultation</a>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <small>© <span id="year"></span> Atlas Web Co</small>
+      </div>
+    </footer>
+
+    <script>
+      const yearEl = document.getElementById("year");
+      yearEl.textContent = new Date().getFullYear();
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+            }
+          }
+        },
+        { threshold: 0.2 }
+      );
+
+      document.querySelectorAll(".animated").forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
