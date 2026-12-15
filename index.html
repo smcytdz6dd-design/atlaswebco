@@ -16,16 +16,16 @@
     />
     <style>
       :root {
-        --bg: #f4efe5;
-        --bg-2: #fffdf9;
-        --surface: #fffdf9;
-        --surface-2: #e9dfd0;
-        --line: rgba(36, 31, 25, 0.14);
-        --text: #171513;
-        --text-dim: #625b52;
-        --brand: #171513;
-        --brand-2: #d8cbb7;
-        --accent: #e6d9c5;
+        --bg: #eef3f5;
+        --bg-2: #f9fbfc;
+        --surface: #ffffff;
+        --surface-2: #e2eaee;
+        --line: rgba(31, 52, 62, 0.14);
+        --text: #17252b;
+        --text-dim: #5e7078;
+        --brand: #17384a;
+        --brand-2: #86a9b8;
+        --accent: #cddde3;
         --radius: 18px;
         --shadow: 0 20px 70px rgba(36, 31, 25, 0.12);
       }
@@ -43,7 +43,7 @@
       body {
         font-family: "Space Grotesk", system-ui, -apple-system, Segoe UI, sans-serif;
         color: var(--text);
-        background: linear-gradient(150deg, var(--bg-2) 0%, var(--bg) 58%, #eee5d7 100%);
+        background: linear-gradient(150deg, var(--bg-2) 0%, var(--bg) 58%, #dde8eb 100%);
         line-height: 1.6;
         overflow-x: hidden;
       }
@@ -54,8 +54,8 @@
         inset: 0;
         pointer-events: none;
         z-index: 0;
-        background-image: linear-gradient(rgba(36, 31, 25, 0.04) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(36, 31, 25, 0.04) 1px, transparent 1px);
+        background-image: linear-gradient(rgba(31, 52, 62, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(31, 52, 62, 0.04) 1px, transparent 1px);
         background-size: 64px 64px;
         mask-image: radial-gradient(circle at 50% 25%, black 25%, transparent 90%);
         opacity: 0.28;
@@ -213,8 +213,8 @@
       .hero-copy {
         background: linear-gradient(
           160deg,
-          rgba(255, 253, 249, 0.96),
-          rgba(241, 234, 222, 0.94)
+          rgba(255, 255, 255, 0.96),
+          rgba(225, 235, 239, 0.94)
         );
         border: 1px solid var(--line);
         border-radius: var(--radius);
@@ -232,16 +232,16 @@
         border-radius: 50%;
         right: -40px;
         top: -40px;
-        background: radial-gradient(circle, rgba(216, 203, 183, 0.62), transparent 70%);
+        background: radial-gradient(circle, rgba(134, 169, 184, 0.48), transparent 70%);
       }
 
       .label {
         display: inline-flex;
         align-items: center;
         gap: 0.5rem;
-        background: rgba(216, 203, 183, 0.36);
-        color: #40372d;
-        border: 1px solid rgba(36, 31, 25, 0.18);
+        background: rgba(134, 169, 184, 0.22);
+        color: #2f5363;
+        border: 1px solid rgba(31, 52, 62, 0.18);
         border-radius: 999px;
         padding: 0.3rem 0.82rem;
         text-transform: uppercase;
@@ -271,7 +271,7 @@
 
       .float-text {
         display: inline-block;
-        background: linear-gradient(90deg, #171513, #51483d 50%, #171513);
+        background: linear-gradient(90deg, #17384a, #6f99a8 50%, #17384a);
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
@@ -313,13 +313,13 @@
       }
 
       .btn.primary {
-        background: linear-gradient(120deg, #171513, #39332c);
-        color: #fffdf9;
+        background: linear-gradient(120deg, #17384a, #2d5b70);
+        color: #ffffff;
         box-shadow: 0 12px 30px rgba(36, 31, 25, 0.18);
       }
 
       .btn.secondary {
-        background: rgba(255, 253, 249, 0.78);
+        background: rgba(255, 255, 255, 0.78);
         border-color: var(--line);
         color: var(--text);
       }
@@ -368,7 +368,7 @@
       }
 
       .card {
-        background: linear-gradient(165deg, #fffdf9, #f1eadf);
+        background: linear-gradient(165deg, #ffffff, #edf3f5);
         border: 1px solid var(--line);
         border-radius: 16px;
         padding: 1.2rem;
@@ -397,7 +397,7 @@
       }
 
       .build-section {
-        background: linear-gradient(165deg, #fffdf9, #eee5d7);
+        background: linear-gradient(165deg, #ffffff, #e8f0f2);
         border: 1px solid var(--line);
         border-radius: 16px;
         padding: 1.2rem;
@@ -449,7 +449,7 @@
         width: 100%;
         border-collapse: collapse;
         min-width: 1040px;
-        background: rgba(255, 253, 249, 0.72);
+        background: rgba(255, 255, 255, 0.78);
       }
 
       .build-table th,
@@ -464,16 +464,16 @@
         font-size: 0.8rem;
         text-transform: uppercase;
         letter-spacing: 0.08em;
-        color: #40372d;
-        background: #e9dfd0;
+        color: #2f5363;
+        background: #dce8ec;
       }
 
       .build-table td {
-        color: #302a23;
+        color: #253d47;
       }
 
       .build-table a {
-        color: #302a23;
+        color: #253d47;
         text-decoration-thickness: 1px;
         text-underline-offset: 3px;
       }
@@ -500,10 +500,84 @@
         font-size: 0.92rem;
       }
 
+      .gaming-intro {
+        margin-bottom: 1.2rem;
+      }
+
+      .gaming-intro p {
+        max-width: 70ch;
+        color: var(--text-dim);
+      }
+
+      .buying-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin-bottom: 1.2rem;
+      }
+
+      .buying-card {
+        padding: 1.1rem;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.72);
+      }
+
+      .buying-card h3 {
+        margin-top: 0;
+        font-size: 1rem;
+      }
+
+      .buying-card p {
+        margin-bottom: 0;
+        color: var(--text-dim);
+      }
+
+      .build-insights {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1.2rem;
+      }
+
+      .build-insight {
+        padding: 1rem;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.72);
+      }
+
+      .build-insight h3 {
+        margin: 0 0 0.55rem;
+        font-size: 1rem;
+      }
+
+      .build-insight p,
+      .build-insight ul {
+        margin: 0;
+        color: var(--text-dim);
+        font-size: 0.92rem;
+      }
+
+      .build-insight ul {
+        padding-left: 1.1rem;
+      }
+
+      .build-insight li + li {
+        margin-top: 0.35rem;
+      }
+
+      .power-detail {
+        display: block;
+        margin-top: 0.55rem;
+        color: var(--text);
+        font-weight: 500;
+      }
+
       .step {
         border-radius: 16px;
         border: 1px solid var(--line);
-        background: linear-gradient(165deg, #fffdf9, #f1eadf);
+        background: linear-gradient(165deg, #ffffff, #edf3f5);
         padding: 1.05rem;
         transition: transform 0.25s ease, border-color 0.25s ease;
       }
@@ -520,8 +594,8 @@
         align-items: center;
         justify-content: center;
         border-radius: 50%;
-        background: #e9dfd0;
-        color: #171513;
+        background: #dce8ec;
+        color: #17384a;
         margin-bottom: 0.65rem;
       }
 
@@ -538,7 +612,7 @@
         padding: 1.6rem;
         border-radius: var(--radius);
         border: 1px solid var(--line);
-        background: linear-gradient(130deg, #fffdf9, #eee5d7);
+        background: linear-gradient(130deg, #ffffff, #e8f0f2);
         box-shadow: var(--shadow);
       }
 
@@ -548,7 +622,7 @@
       }
 
       .contact a {
-        color: #302a23;
+        color: #253d47;
         text-underline-offset: 3px;
       }
 
@@ -566,8 +640,8 @@
       footer {
         margin-top: 4rem;
         padding: 4.5rem 0 1.5rem;
-        color: #f8f4ec;
-        background: #171513;
+        color: #f3f8fa;
+        background: #102f3e;
       }
 
       .footer-grid {
@@ -591,7 +665,7 @@
 
       .footer-brand p,
       .footer-column p {
-        color: #b9b0a5;
+        color: #b6c8cf;
       }
 
       .footer-column h3 {
@@ -599,19 +673,19 @@
         font-size: 0.78rem;
         letter-spacing: 0.14em;
         text-transform: uppercase;
-        color: #d8cbb7;
+        color: #b8d1da;
       }
 
       .footer-column a {
         display: inline-block;
         margin-bottom: 0.7rem;
-        color: #f8f4ec;
+        color: #f3f8fa;
         text-decoration: none;
       }
 
       .footer-column a:hover,
       .footer-column a:focus-visible {
-        color: #d8cbb7;
+        color: #b8d1da;
       }
 
       .footer-bottom {
@@ -621,12 +695,12 @@
         gap: 1.5rem;
         padding-top: 1.5rem;
         border-top: 1px solid rgba(255, 255, 255, 0.14);
-        color: #918980;
+        color: #91a8b2;
         font-size: 0.82rem;
       }
 
       .footer-bottom a {
-        color: #d8cbb7;
+        color: #b8d1da;
         text-underline-offset: 3px;
       }
 
@@ -641,6 +715,11 @@
 
         .build-table {
           min-width: 680px;
+        }
+
+        .buying-grid,
+        .build-insights {
+          grid-template-columns: 1fr;
         }
       }
 
@@ -803,6 +882,42 @@
           </div>
         </section>
 
+        <section id="gaming-pcs" class="animated" aria-labelledby="gaming-pcs-title">
+          <div class="gaming-intro">
+            <span class="label">Gaming PC Area</span>
+            <h2 id="gaming-pcs-title">Choose the gaming PC that fits your goals</h2>
+            <p>
+              Start with the resolution, frame-rate target, and games you play most.
+              The right build should have enough graphics memory, processor power,
+              cooling, and future upgrade room without paying for features you do not need.
+            </p>
+          </div>
+
+          <div class="buying-grid" role="list">
+            <article class="buying-card" role="listitem">
+              <h3>Choose by resolution</h3>
+              <p>
+                1080p favors value and high frame rates. 1440p needs a stronger GPU.
+                4K demands more graphics memory, cooling, and PSU headroom.
+              </p>
+            </article>
+            <article class="buying-card" role="listitem">
+              <h3>Choose by game type</h3>
+              <p>
+                Competitive games benefit from fast frame rates. Open-world,
+                ray-traced, and simulation games benefit from a stronger GPU and CPU.
+              </p>
+            </article>
+            <article class="buying-card" role="listitem">
+              <h3>Plan for upgrades</h3>
+              <p>
+                Check case size, motherboard connections, storage slots, cooling
+                clearance, and PSU capacity before adding a future GPU or more RAM.
+              </p>
+            </article>
+          </div>
+        </section>
+
         <section id="build" class="animated" aria-labelledby="build-title">
           <div class="build-section">
             <div class="build-head">
@@ -905,6 +1020,36 @@
               <strong>Total Setup Price: $944.02</strong>
               <span class="build-note">Component pricing may change by store and time.</span>
             </div>
+
+            <div class="build-insights">
+              <article class="build-insight">
+                <h3>Gaming performance</h3>
+                <ul>
+                  <li>1080p high: Fortnite, Apex Legends, and Warzone at roughly 90-144 FPS.</li>
+                  <li>Competitive esports: Valorant and CS2 at 144+ FPS with tuned settings.</li>
+                  <li>Cyberpunk 2077: approximately 60-80 FPS at 1080p medium-to-high.</li>
+                </ul>
+              </article>
+              <article class="build-insight">
+                <h3>Estimated power use</h3>
+                <p>
+                  Typical gaming load is about 220-300W. The system may draw roughly
+                  250-340W from the wall under a demanding game.
+                </p>
+                <span class="power-detail">
+                  CPU 65-105W · GPU 110-132W · motherboard, RAM, storage, cooling,
+                  and fans 70-100W.
+                </span>
+              </article>
+              <article class="build-insight">
+                <h3>Best for</h3>
+                <p>
+                  1080p gaming, esports, streaming on a budget, school or office work,
+                  and first-time PC buyers. The 850W PSU provides generous headroom,
+                  but a smaller quality PSU would also be enough for this setup.
+                </p>
+              </article>
+            </div>
           </div>
         </section>
 
@@ -993,6 +1138,161 @@
             <div class="build-total">
               <strong>Total Setup Price: $1,544.81</strong>
               <span class="build-note">Component pricing may change by store and time.</span>
+            </div>
+
+            <div class="build-insights">
+              <article class="build-insight">
+                <h3>Gaming performance</h3>
+                <ul>
+                  <li>1080p ultra: Fortnite, Apex Legends, and Warzone at roughly 120-180 FPS.</li>
+                  <li>1440p high: Fortnite and competitive games at 100-144 FPS.</li>
+                  <li>Cyberpunk 2077: roughly 90-120 FPS at 1080p ultra or 60-90 FPS at 1440p high.</li>
+                </ul>
+              </article>
+              <article class="build-insight">
+                <h3>Estimated power use</h3>
+                <p>
+                  Typical gaming load is about 285-385W. The system may draw roughly
+                  320-430W from the wall under a demanding game.
+                </p>
+                <span class="power-detail">
+                  CPU 65-105W · GPU 150-180W · motherboard, RAM, storage, cooling,
+                  and fans 70-100W.
+                </span>
+              </article>
+              <article class="build-insight">
+                <h3>Best for</h3>
+                <p>
+                  High-refresh 1080p gaming, smooth 1440p play, streaming, and
+                  creators who want modern ray-tracing features. The RTX 5060 has
+                  8GB of VRAM, so lowering texture quality may help in memory-heavy games.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="build-ultimate" class="animated" aria-labelledby="build-ultimate-title">
+          <div class="build-section">
+            <div class="build-head">
+              <div>
+                <h2 id="build-ultimate-title">New PC Setup — Ultimate Build</h2>
+                <p>
+                  A premium 4K and high-refresh gaming platform with a top-tier
+                  3D V-Cache processor, 16GB graphics card, 32GB DDR5, and 4TB storage.
+                </p>
+              </div>
+              <a
+                class="build-link"
+                href="https://www.buildcores.com/builds/lpjfwT0dJ?share=true"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Open Full Build</a
+              >
+            </div>
+
+            <div class="build-table-wrap" role="region" aria-label="Ultimate PC setup parts list" tabindex="0">
+              <table class="build-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Component</th>
+                    <th scope="col">Title</th>
+                    <th scope="col">What It Does</th>
+                    <th scope="col">Price</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Case</td>
+                    <td><a href="https://www.buildcores.com/products/PCCase/jr63ekdub/HYTE-Y70-touch-infinite-Dual-Chamber-ATX-Mid-Tower-Modern-Aesthetic-Case-With-Integrated-2.5K-IPS-Touchscreen-Pitch-Black" target="_blank" rel="noopener noreferrer">HYTE Y70 Touch Infinite Dual Chamber ATX Mid Tower Modern Aesthetic Case With Integrated 2.5K IPS Touchscreen - Pitch Black</a></td>
+                    <td>Provides a premium dual-chamber layout, excellent airflow, clean cable separation, and a built-in touchscreen display.</td>
+                    <td>$336.69 (Amazon)</td>
+                  </tr>
+                  <tr>
+                    <td>CPU</td>
+                    <td><a href="https://www.buildcores.com/products/CPU/7xjqsomhr/AMD-Ryzen-7-9800X3D" target="_blank" rel="noopener noreferrer">AMD Ryzen 7 9800X3D</a></td>
+                    <td>Uses 3D V-Cache to deliver elite gaming frame rates, strong multitasking, and fast creative performance.</td>
+                    <td>$399.00 (Newegg)</td>
+                  </tr>
+                  <tr>
+                    <td>Motherboard</td>
+                    <td><a href="https://www.buildcores.com/products/Motherboard/90xth7157/MSI-X870E-MAG-TOMAHAWK-WIFI-AM5-DDR5-ATX" target="_blank" rel="noopener noreferrer">MSI X870E MAG TOMAHAWK WIFI AM5 DDR5 ATX</a></td>
+                    <td>Connects every component with modern AM5 support, fast DDR5 memory, Wi-Fi, storage, and upgrade-friendly connectivity.</td>
+                    <td>$279.99 (Best Buy)</td>
+                  </tr>
+                  <tr>
+                    <td>GPU</td>
+                    <td><a href="https://www.buildcores.com/products/GPU/6s386jvx0/ASRock-AMD-Radeon-RX-9070-XT-Challenger-16GB" target="_blank" rel="noopener noreferrer">ASRock AMD Radeon RX 9070 XT Challenger 16GB</a></td>
+                    <td>Renders demanding 1440p and 4K games with 16GB of VRAM, ray tracing, and modern AI acceleration.</td>
+                    <td>$1,019.99 (Walmart)</td>
+                  </tr>
+                  <tr>
+                    <td>RAM</td>
+                    <td><a href="https://www.buildcores.com/products/RAM/3z798wdqg/Corsair-Vengeance-RGB-32GB-(2x16GB)-DDR5-6000-CL30-Black" target="_blank" rel="noopener noreferrer">Corsair Vengeance RGB 32GB (2x16GB) DDR5 6000 CL30 Black</a></td>
+                    <td>Provides fast, high-capacity memory for heavy games, streaming, editing, virtual machines, and multitasking.</td>
+                    <td>$657.99 (Best Buy)</td>
+                  </tr>
+                  <tr>
+                    <td>CPU Cooler</td>
+                    <td><a href="https://www.buildcores.com/products/CPUCooler/t2rvtxc58/Thermalright-Trofeo-Vision-360-ARGB-BLACK-AIO" target="_blank" rel="noopener noreferrer">Thermalright Trofeo Vision 360 ARGB BLACK AIO</a></td>
+                    <td>Uses a 360mm liquid-cooling radiator to keep the CPU cool and stable during demanding workloads.</td>
+                    <td>$126.59 (Amazon)</td>
+                  </tr>
+                  <tr>
+                    <td>Storage</td>
+                    <td><a href="https://www.buildcores.com/products/Storage/4hzqp9w18/Samsung-990-EVO-Plus-4TB-SSD-M.2-2280-PCIe-5.0-X2-NVMe" target="_blank" rel="noopener noreferrer">Samsung 990 EVO Plus 4TB SSD M.2-2280 PCIe 5.0 X2 NVMe</a></td>
+                    <td>Stores a large game library, projects, media, and backups with extremely fast PCIe 5.0-class access.</td>
+                    <td>$649.99 (B&H Photo)</td>
+                  </tr>
+                  <tr>
+                    <td>Power Supply</td>
+                    <td><a href="https://www.buildcores.com/products/PSU/bm3uemsq0/NZXT-C850-(2024)-Black-850W-Fully-Modular-80%2B-Gold-Certified" target="_blank" rel="noopener noreferrer">NZXT C850 (2024) Black 850W Fully Modular 80+ Gold Certified</a></td>
+                    <td>Supplies stable power to every component and provides enough capacity for demanding peak loads and upgrades.</td>
+                    <td>$99.99 (Amazon)</td>
+                  </tr>
+                  <tr>
+                    <td>Case Fans (4)</td>
+                    <td><a href="https://www.buildcores.com/products/CaseFan/1kppsl4ey/Lian-Li-Uni-Fan-SL-Infinity-120mm-ARGB-PWM-120mm-Black" target="_blank" rel="noopener noreferrer">Lian Li Uni Fan SL-Infinity 120mm ARGB PWM 120mm Black</a></td>
+                    <td>Move cool air through the case, reduce heat buildup, and add synchronized RGB lighting.</td>
+                    <td>4 × $27.59 (Amazon)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="build-total">
+              <strong>Total Setup Price: $3,680.59</strong>
+              <span class="build-note">Component pricing may change by store and time.</span>
+            </div>
+
+            <div class="build-insights">
+              <article class="build-insight">
+                <h3>Gaming performance</h3>
+                <ul>
+                  <li>1440p ultra: Fortnite, Apex Legends, and Warzone at roughly 140-240 FPS.</li>
+                  <li>4K high: Cyberpunk 2077, Alan Wake 2, and other modern titles at roughly 60-120 FPS.</li>
+                  <li>Competitive esports: Valorant and CS2 at 240+ FPS with tuned settings.</li>
+                </ul>
+              </article>
+              <article class="build-insight">
+                <h3>Estimated power use</h3>
+                <p>
+                  Typical gaming load is about 450-560W. The system may draw roughly
+                  500-620W from the wall under a demanding 4K or ray-traced game.
+                </p>
+                <span class="power-detail">
+                  CPU 80-120W · GPU 250-304W · motherboard, RAM, storage, cooling,
+                  fans, and RGB 100-140W.
+                </span>
+              </article>
+              <article class="build-insight">
+                <h3>Best for</h3>
+                <p>
+                  4K gaming, high-refresh 1440p, competitive esports, streaming,
+                  3D work, and large game libraries. The 850W PSU has good headroom;
+                  the 4TB SSD and 32GB DDR5 also suit heavy creative workloads.
+                </p>
+              </article>
             </div>
           </div>
         </section>
