@@ -40,6 +40,11 @@
         padding: 0;
       }
 
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 1rem;
+      }
+
       body {
         font-family: "Space Grotesk", system-ui, -apple-system, Segoe UI, sans-serif;
         color: var(--text);
@@ -146,7 +151,7 @@
         top: 0;
         z-index: 20;
         backdrop-filter: blur(12px);
-        background: rgba(255, 253, 249, 0.88);
+        background: rgba(249, 251, 252, 0.88);
         border-bottom: 1px solid var(--line);
       }
 
@@ -181,7 +186,7 @@
         padding: 0.3rem;
         border: 1px solid var(--line);
         border-radius: 999px;
-        background: rgba(255, 253, 249, 0.78);
+        background: rgba(249, 251, 252, 0.78);
       }
 
       .nav-links a {
@@ -195,7 +200,7 @@
       .nav-links a:hover,
       .nav-links a:focus-visible {
         color: var(--text);
-        background: rgba(216, 203, 183, 0.42);
+        background: rgba(134, 169, 184, 0.22);
       }
 
       main {
@@ -733,7 +738,7 @@
         }
 
         main {
-          padding-top: 1rem;
+          padding: 1rem 0 3.5rem;
         }
 
         .nav {
@@ -744,12 +749,19 @@
 
         .nav-links {
           width: 100%;
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 0.35rem;
           border-radius: 14px;
         }
 
         .nav-links a {
-          padding: 0.4rem 0.58rem;
+          display: flex;
+          min-height: 44px;
+          align-items: center;
+          justify-content: center;
+          padding: 0.55rem 0.45rem;
+          text-align: center;
         }
 
         h1 {
@@ -757,7 +769,32 @@
         }
 
         .hero-copy {
-          padding: 1rem;
+          padding: 1.15rem;
+        }
+
+        .cta-row {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+
+        .btn {
+          display: inline-flex;
+          min-height: 46px;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+          text-align: center;
+        }
+
+        .hero-stats {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+
+        .hero-stats span {
+          width: 100%;
+          min-height: 44px;
+          padding: 0.55rem 0.75rem;
         }
 
         section {
@@ -774,12 +811,100 @@
           padding: 1.2rem;
         }
 
+        .contact .btn {
+          width: 100%;
+        }
+
         .build-section {
           padding: 0.95rem;
         }
 
+        .build-head {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+
+        .build-link {
+          width: 100%;
+          min-height: 46px;
+        }
+
+        .build-table-wrap {
+          overflow: visible;
+          border: 0;
+          border-radius: 0;
+        }
+
         .build-table {
-          min-width: 640px;
+          display: block;
+          min-width: 0;
+          background: transparent;
+        }
+
+        .build-table thead {
+          display: none;
+        }
+
+        .build-table tbody,
+        .build-table tr,
+        .build-table td {
+          display: block;
+          width: 100%;
+        }
+
+        .build-table tr {
+          margin-bottom: 0.9rem;
+          overflow: hidden;
+          border: 1px solid var(--line);
+          border-radius: 14px;
+          background: rgba(255, 255, 255, 0.78);
+        }
+
+        .build-table td {
+          display: grid;
+          grid-template-columns: 6.2rem minmax(0, 1fr);
+          gap: 0.75rem;
+          padding: 0.72rem 0.8rem;
+          border-bottom: 1px solid rgba(31, 52, 62, 0.1);
+        }
+
+        .build-table td:last-child {
+          border-bottom: 0;
+        }
+
+        .build-table td::before {
+          content: "Details";
+          color: var(--text-dim);
+          font-size: 0.72rem;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+        }
+
+        .build-table td:nth-child(1)::before {
+          content: "Component";
+        }
+
+        .build-table td:nth-child(2)::before {
+          content: "Part";
+        }
+
+        .build-table td:nth-child(3)::before {
+          content: "Purpose";
+        }
+
+        .build-table td:nth-child(4)::before {
+          content: "Price";
+        }
+
+        .build-total {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .build-insight,
+        .buying-card {
+          padding: 1rem;
         }
 
         .footer-grid {
@@ -790,6 +915,12 @@
         .footer-bottom {
           align-items: flex-start;
           flex-direction: column;
+        }
+
+        .footer-column a {
+          min-height: 44px;
+          display: flex;
+          align-items: center;
         }
       }
 
@@ -820,6 +951,7 @@
         </div>
         <nav class="nav-links" aria-label="Main">
           <a href="#services">PC Builds</a>
+          <a href="#gaming-pcs">Gaming PCs</a>
           <a href="#website-services">Websites</a>
           <a href="#build">Build List</a>
           <a href="#process">Process</a>
@@ -1381,6 +1513,7 @@
           <nav class="footer-column" aria-label="Footer navigation">
             <h3>Explore</h3>
             <a href="#services">PC Builds</a>
+            <a href="#gaming-pcs">Gaming PCs</a>
             <a href="#website-services">Websites</a>
             <a href="#process">Process</a>
             <a href="#contact">Contact</a>
